@@ -8,11 +8,21 @@ import com.izertis.codingtest.infrastructure.persistence.jpa.entity.ClubEntity;
 public class DtoEntityMapperUtil {
 
     public static ClubEntity toClubEntity(ClubRequestDto dto){
-        return null;
+        ClubEntity entity = new ClubEntity();
+        entity.setOfficialName(dto.getOfficialName());
+        entity.setPopularName(dto.getPopularName());
+        entity.setPublicDetails(dto.getPublicDetails());
+        entity.setFederation(dto.getFederation());
+
+        return entity;
     }
 
     public static ClubResponseDto toClubResponseDto(ClubEntity entity) {
-        return null;
+        ClubResponseDto clubResponseDto = new ClubResponseDto();
+        clubResponseDto.setId(entity.getId().toString());
+        clubResponseDto.setOfficialName(entity.getOfficialName());
+        clubResponseDto.setFederation(entity.getFederation());
+        return clubResponseDto;
     }
 
 }

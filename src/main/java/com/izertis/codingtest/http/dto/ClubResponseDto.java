@@ -11,7 +11,7 @@ import java.util.List;
 @Getter
 @Setter
 public class ClubResponseDto {
-    private String username;
+    private String id;
     private String officialName;
     private String popularName;
     private String federation;

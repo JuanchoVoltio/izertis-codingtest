@@ -14,7 +14,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.Optional;
 
 @RestController
-@RequestMapping("/api/auth")
+@RequestMapping("/${app.version}/api")
 @CrossOrigin(origins = "*")
 public class AuthController {
 
@@ -56,7 +56,7 @@ public class AuthController {
         if (jwtTokenProvider.validateToken(token)) {
             return ResponseEntity.ok("Authenticated");
         } else {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Invalid token");
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Invalid token");
         }
     }
 }

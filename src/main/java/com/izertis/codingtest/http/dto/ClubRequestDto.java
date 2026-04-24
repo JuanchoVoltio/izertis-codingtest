@@ -17,4 +17,5 @@ public class ClubRequestDto {
     private String officialName;
     private String popularName;
     private String federation;
+    private Boolean publicDetails;
 }
